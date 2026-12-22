@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6EF12E51-BEE0-453D-BE9D-CDB850B47BE6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MixedRealityPortals</RootNamespace>
+    <AssemblyName>MixedRealityPortals</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>8.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <BeatSaberTarget Condition="'$(Configuration)' == 'Debug-1.40.8' Or '$(Configuration)' == 'Release-1.40.8'">1.40.8</BeatSaberTarget>
+    <BeatSaberTarget Condition="'$(Configuration)' == 'Debug-1.44.1' Or '$(Configuration)' == 'Release-1.44.1'">1.44.1</BeatSaberTarget>
+    <BeatSaberTarget Condition="'$(Configuration)' == 'Debug-1.47.0' Or '$(Configuration)' == 'Release-1.47.0'">1.47.0</BeatSaberTarget>
+    <BeatSaberTarget Condition="'$(BeatSaberTarget)' == ''">1.44.1</BeatSaberTarget>
+    <BeatSaberDir Condition="'$(BeatSaberDir)' == ''">D:\BSManager\BSInstances\$(BeatSaberTarget)</BeatSaberDir>
+    <ManagedDir>$(BeatSaberDir)\Beat Saber_Data\Managed</ManagedDir>
+    <IntermediateOutputPath>obj\$(BeatSaberTarget)\$(Configuration)\</IntermediateOutputPath>
+    <DeployToPlugins Condition="'$(DeployToPlugins)' == '' and ('$(BeatSaberTarget)' == '1.44.1' Or '$(BeatSaberTarget)' == '1.40.8' Or '$(BeatSaberTarget)' == '1.47.0')">true</DeployToPlugins>
+    <OutputPath Condition="'$(DeployToPlugins)' == 'true'">$(BeatSaberDir)\Plugins\</OutputPath>
+    <OutputPath Condition="'$(DeployToPlugins)' != 'true'">bin\$(BeatSaberTarget)\$(Configuration)\</OutputPath>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug-1.40.8|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release-1.40.8|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug-1.44.1|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release-1.44.1|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug-1.47.0|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release-1.47.0|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BeatSaberTarget)' == '1.44.1'">
+    <DefineConstants>$(DefineConstants);BS1441</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BeatSaberTarget)' == '1.47.0'">
+    <DefineConstants>$(DefineConstants);BS1470</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="IPA.Loader">
+      <HintPath>$(ManagedDir)\IPA.Loader.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BGLib.UnityExtension">
+      <HintPath>$(ManagedDir)\BGLib.UnityExtension.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.SubsystemsModule">
+      <HintPath>$(ManagedDir)\UnityEngine.SubsystemsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Main">
+      <HintPath>$(ManagedDir)\Main.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DataModels">
+      <HintPath>$(ManagedDir)\DataModels.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BeatmapCore">
+      <HintPath>$(ManagedDir)\BeatmapCore.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="HMUI">
+      <HintPath>$(ManagedDir)\HMUI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="HMRendering">
+      <HintPath>$(ManagedDir)\HMRendering.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Rendering">
+      <HintPath>$(ManagedDir)\Rendering.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(ManagedDir)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(ManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(ManagedDir)\UnityEngine.UIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.XRModule">
+      <HintPath>$(ManagedDir)\UnityEngine.XRModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.XR.OpenXR">
+      <HintPath>$(ManagedDir)\Unity.XR.OpenXR.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(ManagedDir)\Unity.TextMeshPro.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Zenject">
+      <HintPath>$(ManagedDir)\Zenject.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Zenject-usage">
+      <HintPath>$(ManagedDir)\Zenject-usage.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BeatSaberDir)\Libs\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BSML">
+      <HintPath>$(BeatSaberDir)\Plugins\BSML.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="SiraUtil">
+      <HintPath>$(BeatSaberDir)\Plugins\SiraUtil.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Plugin.cs" />
+    <Compile Include="Config.cs" />
+    <Compile Include="Utils.cs" />
+    <Compile Include="FieldHelper.cs" />
+    <Compile Include="Patches\TransitionPatcher.cs" />
+    <Compile Include="UI\GameplaySetupView.cs" />
+    <Compile Include="CameraAlignmentRig.cs" />
+    <Compile Include="MixedRealityController.cs" />
+    <Compile Include="MixedRealityNativePassthrough.cs" />
+    <Compile Include="MixedRealityPassthrough.cs" />
+    <Compile Include="OpenXRPassthrough.cs" />
+    <Compile Include="DesktopGreenScreen.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Compatibility\BS1441\manifest.json" Condition="'$(BeatSaberTarget)' == '1.44.1'">
+      <LogicalName>MixedRealityPortals.manifest.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compatibility\BS1408\manifest.json" Condition="'$(BeatSaberTarget)' == '1.40.8'">
+      <LogicalName>MixedRealityPortals.manifest.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compatibility\BS1470\manifest.json" Condition="'$(BeatSaberTarget)' == '1.47.0'">
+      <LogicalName>MixedRealityPortals.manifest.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\GameplaySetupView.bsml">
+      <LogicalName>MixedRealityPortals.UI.GameplaySetupView.bsml</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

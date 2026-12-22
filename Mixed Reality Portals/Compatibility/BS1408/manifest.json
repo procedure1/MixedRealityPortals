@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
+  "id": "MixedRealityPortals",
+  "name": "Mixed Reality Portals",
+  "author": "Procedure1",
+  "version": "1.0.0",
+  "gameVersion": "1.40.8",
+  "description": "Menu and gameplay mixed reality portals and full passthrough along with a camera alignment tool for mixed reality recording for Beat Saber.",
+  "dependsOn": {
+    "BSIPA": "^4.3.6",
+    "BeatSaberMarkupLanguage": "^1.12.5",
+    "SiraUtil": "^3.2.1"
+  },
+  "loadAfter": [ "OpenXRFeatureManager", "AutoBS" ]
+}

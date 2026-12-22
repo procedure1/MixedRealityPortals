@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <BuildType Name="Debug-1.40.8" />
+    <BuildType Name="Release-1.40.8" />
+    <BuildType Name="Debug-1.44.1" />
+    <BuildType Name="Release-1.44.1" />
+    <BuildType Name="Debug-1.47.0" />
+    <BuildType Name="Release-1.47.0" />
+  </Configurations>
+  <Project Path="Mixed Reality Portals/Mixed Reality Portals.csproj" Id="6ef12e51-bee0-453d-be9d-cdb850b47be6" />
+</Solution>

@@ -1,0 +1,11 @@
+# Visual Studio and MSBuild
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.pdb
+*.dll
+
+# Local tests
+/tests/

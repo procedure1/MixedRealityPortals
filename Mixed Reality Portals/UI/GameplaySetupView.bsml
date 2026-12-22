@@ -1,0 +1,250 @@
+<vertical preferred-width="110">
+  <settings-scroll-view background-color="transparent">
+    <vertical vertical-fit="PreferredSize" anchor="UpperCenter" pad-left="4" pad-right="4" pad-bottom="4">
+      <text text="Mixed Reality Portals" align="Center" fontSize="5" font-color="#33ff33" underlined="true" />
+      <text text="~PassthroughStatus" align="Center" fontSize="3.5" font-color="#80E5FF" />
+      <text active="~LegacyPortalsActive" text="AutoBS portals are active. Turn off all three mixed reality modes in AutoBS, then restart to use this mod." align="Center" fontSize="3" font-color="#ffb45c" />
+      <toggle-setting text="Enable Plugin" value="EnablePlugin" bind-value="true" apply-on-change="true" />
+      <toggle-setting text="Standard Maps" apply-on-change="true" value="EnableMixedRealityStandard" bind-value="true" font-color="~FontColorMixedRealityStandard" interactable="~EnablerMixedRealitySection" hover-hint="Use the gameplay passthrough selection for Standard, One Saber and other non-rotation maps."></toggle-setting>
+      <toggle-setting text="360/90 Maps" apply-on-change="true" value="EnableMixedReality360" bind-value="true" font-color="~FontColorMixedReality360" interactable="~EnablerMixedRealitySection" hover-hint="Use the gameplay passthrough selection for 360 and 90 degree maps."></toggle-setting>
+      <toggle-setting text="Menus" apply-on-change="true" value="EnableMixedRealityMenus" bind-value="true" font-color="~FontColorMixedRealityMenus" interactable="~EnablerMixedRealitySection" hover-hint="Enable mixed reality portals in menus."></toggle-setting>
+      <text text="Restart after enabling your first mode. Native passthrough starts automatically with OpenXR Feature Manager and a supported runtime." align="Center" fontSize="2.3" font-color="#BBBBBB" />
+      <text text="Green screen works with Steam Link beta on Quest, Virtual Desktop or ALVR. Use RGB (0, 255, 0)." align="Center" fontSize="2.3" font-color="#BBBBBB" />
+      <toggle-setting
+          text="Desktop Green Screen (OBS)"
+          value="MixedRealityDesktopGreenScreen"
+          bind-value="true"
+          apply-on-change="true"
+          interactable="~EnablerMixedRealitySection"
+          hover-hint="During native passthrough, fill the room area with green in the Beat Saber window for OBS. The headset still shows your room."
+      />
+          <text text="Gameplay" align="Center" fontSize="4" font-color="#BBBBBB" />
+          <dropdown-list-setting
+              text="Portal Shape"
+              value="MixedRealityPortalShape"
+              choices="available-portal-shapes"
+              bind-value="true"
+              apply-on-change="true"
+              fontSize="3"
+              font-color="~FontColorMixedRealityPortals"
+              interactable="~EnablerMixedRealityGameplayControls"
+              hover-hint="Round and Rectangular use circular floor and ceiling portals in Glass Desert. Full Passthrough hides the environment for all enabled gameplay modes."
+          />
+
+          <toggle-setting
+              text="Show Lights"
+              value="MixedRealityShowLasers"
+              bind-value="true"
+              apply-on-change="true"
+              font-color="~FontColorFullPassthrough"
+              interactable="~ShowFullPassthroughSettings"
+              hover-hint="Keep stage laser beams and their glow in Full Passthrough when the environment provides them."
+          />
+          <toggle-setting
+              text="Show Rings"
+              value="MixedRealityShowRings"
+              bind-value="true"
+              apply-on-change="true"
+              font-color="~FontColorFullPassthrough"
+              interactable="~ShowFullPassthroughSettings"
+              hover-hint="Keep the lane rings in Full Passthrough when the environment provides them."
+          />
+
+          <text text="Round Portals" align="Center"  fontSize="4" font-color="#BBBBBB" />
+          <vertical pad-left='2'>
+
+            <slider-setting
+                text="Diameter"
+                apply-on-change="true"
+                value="MixedRealityRoundDiameter"
+                bind-value="true"
+                show-buttons="true"
+                increment="0.1"
+                min="0"
+                max="50"
+                formatter="DistanceFormatterFloat"
+                font-size="3.2"
+                font-color="~FontColorMixedRealityPortals"
+                interactable="~ShowRoundPortalSettings"
+                hover-hint="Default: 3.5m. Diameter of the round portal. Set to 0 to disable."
+                rich-text="true"
+          ></slider-setting>
+
+            <slider-setting
+                text="Height from Floor"
+                apply-on-change="true"
+                value="MixedRealityRoundYOffset"
+                bind-value="true"
+                show-buttons="true"
+                increment="0.1"
+                min="-50"
+                max="3"
+                formatter="DistanceFormatterFloat"
+                font-size="3.2"
+                font-color="~FontColorMixedRealityPortals"
+                interactable="~ShowRoundPortalSettings"
+                hover-hint="Default: 0.2m. Set the distance from the floor to the bottom of the portal."
+                rich-text="true"
+          ></slider-setting>
+
+            <slider-setting
+                text="Forward Offset"
+                apply-on-change="true"
+                value="MixedRealityGamePlayRoundZOffset"
+                bind-value="true"
+                show-buttons="true"
+                increment="0.1"
+                min="-3"
+                max="150"
+                formatter="DistanceFormatterFloat"
+                font-size="3.2"
+                font-color="~FontColorMixedRealityPortals"
+                interactable="~ShowRoundPortalSettings"
+                hover-hint="Default: 3m. Moves the portal forward or backwards."
+                rich-text="true"
+          ></slider-setting>
+            </vertical>
+
+          <text text="Rectangular Portals" align="Center"  fontSize="4" font-color="#BBBBBB" />
+          <vertical pad-left='2'>
+
+            <slider-setting
+                text="Width"
+                apply-on-change="true"
+                value="MixedRealityRectWidth"
+                bind-value="true"
+                show-buttons="true"
+                increment="0.1"
+                min="0"
+                max="50"
+                formatter="DistanceFormatterFloat"
+                font-size="3.2"
+                font-color="~FontColorMixedRealityPortals"
+                interactable="~ShowRectPortalSettings"
+                hover-hint="Default: 3.8m. Width of the rectangular portal. Set to 0 to disable the portal."
+                rich-text="true"
+          ></slider-setting>
+
+            <slider-setting
+                text="Height"
+                apply-on-change="true"
+                value="MixedRealityRectHeight"
+                bind-value="true"
+                show-buttons="true"
+                increment="0.1"
+                min="0"
+                max="50"
+                formatter="DistanceFormatterFloat"
+                font-size="3.2"
+                font-color="~FontColorMixedRealityPortals"
+                interactable="~ShowRectPortalSettings"
+                hover-hint="Default: 3.1m. Height of the rectangular portal. Set to 0 to disable the portal."
+                rich-text="true"
+          ></slider-setting>
+
+            <slider-setting
+                text="Height from Floor"
+                apply-on-change="true"
+                value="MixedRealityRectYOffset"
+                bind-value="true"
+                show-buttons="true"
+                increment="0.1"
+                min="0"
+                max="3"
+                formatter="DistanceFormatterFloat"
+                font-size="3.2"
+                font-color="~FontColorMixedRealityPortals"
+                interactable="~ShowRectPortalSettings"
+                hover-hint="Default: 0m. Set the distance from the floor to the bottom of the portal."
+                rich-text="true"
+          ></slider-setting>
+
+            <slider-setting
+                text="Forward Offset"
+                apply-on-change="true"
+                value="MixedRealityGamePlayRectZOffset"
+                bind-value="true"
+                show-buttons="true"
+                increment="0.1"
+                min="-3"
+                max="150"
+                formatter="DistanceFormatterFloat"
+                font-size="3.2"
+                font-color="~FontColorMixedRealityPortals"
+                interactable="~ShowRectPortalSettings"
+                hover-hint="Default: 3m. Moves the portal forward or backwards."
+                rich-text="true"
+          ></slider-setting>
+
+          </vertical>
+          <vertical pad-left='2'>
+            <text text="360/90 Map Portals" align="Center"  fontSize="4" font-color="#BBBBBB" />
+            <vertical pad-left='2'>
+
+              <slider-setting
+                  text="Diameter"
+                  apply-on-change="true"
+                  value="MixedReality360Diameter"
+                  bind-value="true"
+                  show-buttons="true"
+                  increment="0.1"
+                  min="0"
+                  max="50"
+                  formatter="DistanceFormatterFloat"
+                  font-size="3.2"
+                  font-color="~FontColorMixedReality360"
+                  interactable="~EnablerMixedReality360Controls"
+                  hover-hint="Default: 10m. Diameter of the portal. Set to 0 to disable the portal."
+                  rich-text="true"
+            ></slider-setting>
+              <slider-setting
+                  text="Ceiling Height"
+                  apply-on-change="true"
+                  value="MixedReality360CeilingHeight"
+                  bind-value="true"
+                  show-buttons="true"
+                  increment="0.1"
+                  min="0"
+                  max="50"
+                  formatter="DistanceFormatterFloat"
+                  font-size="3.2"
+                  font-color="~FontColorMixedReality360"
+                  interactable="~EnablerMixedReality360Controls"
+                  hover-hint="Default: 3.5m. Set the height of the ceiling opening. Set to 0 to disable the ceiling."
+                  rich-text="true"
+            ></slider-setting>
+            </vertical>
+              <vertical pad-left='2'>
+                <text text="Menu Portals" align="Center"  fontSize="4" font-color="#BBBBBB" />
+                <dropdown-list-setting
+                   text="Menu Portal Style"
+                   value="MixedRealityMenuStyle"
+                   choices="MixedRealityMenuStyleChoices"
+                   bind-value="true"
+                   apply-on-change="true"
+                   font-size="3"
+                   font-color="~FontColorMixedRealityMenus"
+                   interactable="~EnablerMixedRealityMenusControls"
+                   hover-hint="Choose the menu environment mixed reality portal style."
+              />
+              <slider-setting
+                text="Style3 Forward Offset"
+                apply-on-change="true"
+                value="MixedRealityMenuZOffset"
+                bind-value="true"
+                show-buttons="true"
+                increment="0.1"
+                min="-3"
+                max="10"
+                formatter="DistanceFormatterFloat"
+                font-size="3.2"
+                font-color="~FontColorMixedRealityMenus"
+                interactable="~EnablerMixedRealityMenusControls"
+                hover-hint="Default: 0.3m. Moves the portal forward or backward in the menu environment."
+                rich-text="true"
+              ></slider-setting>
+              </vertical>
+          </vertical>
+    </vertical>
+  </settings-scroll-view>
+</vertical>
